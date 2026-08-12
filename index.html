@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>HellTaker</title>
+    <style>
+      /* Убираем отступы и скролл */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Контейнер на весь экран */
+      #gameContainer {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+
+      /* Canvas внутри контейнера растягивается */
+      #gameContainer canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gameContainer"></div>
+
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      // Запускаем игру
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/HellTaker.json");
+
+      // (Опционально) при изменении размера окна можно обновить canvas,
+      // но Unity делает это автоматически, так что дополнительный код не обязателен.
+    </script>
+  </body>
+</html>
